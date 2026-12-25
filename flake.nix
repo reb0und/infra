@@ -35,9 +35,11 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, ... }@inputs: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, nix-flatpak, ... }@inputs: {
     nixosConfigurations.skeleton = nixpkgs.lib.nixosSystem {
       specialArgs = {inherit inputs;};
       modules = [
@@ -54,6 +56,8 @@
             inputs.sops-nix.homeManagerModules.sops
           ];
         }
+
+        nix-flatpak.nixosModules.nix-flatpak
       ];
 
     };

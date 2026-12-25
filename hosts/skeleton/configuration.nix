@@ -139,6 +139,7 @@
     ghostty
 
     # iOS device interface
+    # Move this to different module for iOS sideloading
     libimobiledevice
     ifuse
   #  wget
@@ -189,6 +190,13 @@
   virtualisation.docker.enable = true;
 
   services.tailscale.enable = true;
+
+  services.flatpak = {
+    enable = true;
+    packages = [
+      { appId = "org.vinegarhq.Sober"; origin = "flathub"; }
+    ];
+  };
 
   # List services that you want to enable:
 
