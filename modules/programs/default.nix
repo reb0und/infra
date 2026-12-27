@@ -13,5 +13,6 @@
 		./tiny.nix
 		./w3m.nix
 		./gdb.nix
+		./minecraft.nix
 	];
 }
